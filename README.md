@@ -25,6 +25,7 @@ layout's root; a theme can't carry it.
 | Option | Effect |
 |---|---|
 | `--flavor NAME` | `latte`, `frappe`, `macchiato` or `mocha` (default) |
+| `--all` | Install all four flavors so each appears in Settings > Look; `--flavor` picks the one applied |
 | `--accent NAME` | Any Catppuccin accent, such as `mauve` or `blue` (default `lavender`) |
 | `--glass LEVEL` | `clear`, `default` or `frosted`: how see-through the bars are |
 | `--layout NAME` | Turn blur on in another of your own layouts |
