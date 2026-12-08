@@ -1,10 +1,10 @@
 # Herdr Glass Catppuccin
 
-A frosted-glass **Catppuccin Mocha** theme for the [Herdr](https://herdr.dev) desktop app. It is a theme,
+A frosted-glass **Catppuccin** theme (Latte, Frappé, Macchiato and Mocha) for the [Herdr](https://herdr.dev) desktop app. It is a theme,
 not a layout: it restyles whatever layout you already use (built for
 [Herdr Power Tools](https://github.com/stefanoginella/herdr-powertools)) and changes nothing about its structure.
 
-- **Catppuccin Mocha** colors, from the official palette: `base` terminal, lavender accent, rosewater cursor,
+- **Catppuccin** colors, from the official palette (Mocha shown): `base` terminal, lavender accent, rosewater cursor,
   the standard Catppuccin ANSI set, and the agent states (working blue, blocked yellow, done green, idle
   overlay0, unknown mauve).
 - **Glass.** The sidebar and bars are translucent `mantle`, and `canvas` is transparent. With the layout's
@@ -24,6 +24,9 @@ layout's root; a theme can't carry it.
 
 | Option | Effect |
 |---|---|
+| `--flavor NAME` | `latte`, `frappe`, `macchiato` or `mocha` (default) |
+| `--accent NAME` | Any Catppuccin accent, such as `mauve` or `blue` (default `lavender`) |
+| `--glass LEVEL` | `clear`, `default` or `frosted`: how see-through the bars are |
 | `--layout NAME` | Turn blur on in another of your own layouts |
 | `--no-blur` | Theme only; leave the layout file alone |
 | `--uninstall` | Remove the theme and the blur flag |
@@ -36,8 +39,10 @@ To go back by hand: `herdr-app do app.theme '{"name":"graphite"}'`.
   the app, so they won't show the blur.
 - **Shipped layouts are read-only,** so it only works on a layout you own. Re-running Power Tools'
   `sync-mods.py` overwrites the layout and drops the blur flag; run `./scripts/install.sh` again.
-- To change how see-through it is, edit the alpha (last two hex digits) of `chrome`, `surface` and `popover` in
-  the theme file. Changes apply live.
-- Mocha only. Latte, Frappé and Macchiato would be the same file with their palette values.
+- **Legibility.** At the default glass level, text over a pure white wallpaper falls below WCAG contrast on dark
+  flavors; the blur softens real wallpapers, and `--glass frosted` passes on Mocha and Macchiato. `scripts/validate.py`
+  prints the numbers.
+- The files in `themes/` are generated: edit `scripts/build.py` and run `python3 scripts/build.py`, not the JSON.
+  `scripts/validate.py` checks them against the official palette, and CI runs both.
 
 See [NOTICE](NOTICE) for credits.
