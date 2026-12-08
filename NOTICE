@@ -1,14 +1,14 @@
 Herdr Glass Catppuccin: a theme for the Herdr app.
 
-Palette: Catppuccin Mocha, from the official palette (https://github.com/catppuccin/palette, MIT).
+Palette: Catppuccin Latte, Frappé, Macchiato and Mocha, from the official palette (https://github.com/catppuccin/palette, MIT).
 
 Built from two community Herdr projects:
 
-- noah4520/herdr-glass (https://github.com/noah4520/herdr-glass, MIT, Copyright (c) 2026 Noah Chen):
+- noah4520/herdr-glass (https://github.com/noah4520/herdr-glass, MIT License, Copyright (c) 2026 Noah Chen):
   the frosted-glass approach, meaning translucent card backgrounds and low-alpha white overlays for
   raised, hover, selected and border colors. Those alpha levels were adapted here with Catppuccin colors.
-- MarcozVD/herdr-layout-catppuccin (https://github.com/MarcozVD/herdr-layout-catppuccin): the idea of mapping
-  Catppuccin onto Herdr's theme color roles, including the agent-state colors. That repository has no license
-  file; no code is copied from it, but ask the author before publishing this theme.
+- MarcozVD/herdr-layout-catppuccin (https://github.com/MarcozVD/herdr-layout-catppuccin): inspiration for
+  mapping Catppuccin onto Herdr's theme color roles, including the agent-state colors. No code is copied
+  from it.
 
 Not affiliated with or endorsed by Herdr.
