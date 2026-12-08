@@ -2,6 +2,7 @@
 # Install the Herdr Glass Catppuccin theme into a Herdr home and switch to it.
 #   ./scripts/install.sh                      install Mocha, enable frosted blur on the herdr-powertools layout, apply
 #   ./scripts/install.sh --flavor latte       latte, frappe, macchiato or mocha (default)
+#   ./scripts/install.sh --all                install all four flavors so each shows in Settings > Look; apply --flavor
 #   ./scripts/install.sh --accent mauve       any Catppuccin accent (default lavender)
 #   ./scripts/install.sh --glass clear        clear, default or frosted: how see-through the bars are
 #   ./scripts/install.sh --layout my-layout   turn blur on in another layout of yours instead
@@ -17,13 +18,15 @@ ACCENT=lavender
 GLASS=default
 LAYOUT=herdr-powertools
 BLUR=1
+ALL=0
 UNINSTALL=0
 
-usage() { echo "Usage: $0 [--flavor NAME] [--accent NAME] [--glass LEVEL] [--layout NAME] [--no-blur] [--uninstall]" >&2; exit 2; }
+usage() { echo "Usage: $0 [--flavor NAME] [--all] [--accent NAME] [--glass LEVEL] [--layout NAME] [--no-blur] [--uninstall]" >&2; exit 2; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --flavor) FLAVOR="${2:?--flavor needs a name}"; shift ;;
+    --all) ALL=1 ;;
     --accent) ACCENT="${2:?--accent needs a name}"; shift ;;
     --glass) GLASS="${2:?--glass needs a level}"; shift ;;
     --layout) LAYOUT="${2:?--layout needs a name}"; shift ;;
@@ -80,8 +83,13 @@ fi
 NAME="$BASE"
 [ "$FLAVOR" = mocha ] || NAME="$BASE-$FLAVOR"
 mkdir -p "$HOME_DIR/themes"
-python3 "$REPO/scripts/build.py" --flavor "$FLAVOR" --accent "$ACCENT" --glass "$GLASS" --out "$HOME_DIR/themes" >/dev/null
-echo "Installed $HOME_DIR/themes/$NAME.json ($FLAVOR, $ACCENT accent, $GLASS glass)."
+if [ "$ALL" = 1 ]; then
+  python3 "$REPO/scripts/build.py" --accent "$ACCENT" --glass "$GLASS" --out "$HOME_DIR/themes" >/dev/null
+  echo "Installed all four flavors in $HOME_DIR/themes ($ACCENT accent, $GLASS glass)."
+else
+  python3 "$REPO/scripts/build.py" --flavor "$FLAVOR" --accent "$ACCENT" --glass "$GLASS" --out "$HOME_DIR/themes" >/dev/null
+  echo "Installed $HOME_DIR/themes/$NAME.json ($FLAVOR, $ACCENT accent, $GLASS glass)."
+fi
 [ "$BLUR" = 1 ] && set_blur 1
 if command -v herdr-app >/dev/null 2>&1; then
   if herdr-app do app.theme "{\"name\":\"$NAME\"}" >/dev/null 2>&1; then
