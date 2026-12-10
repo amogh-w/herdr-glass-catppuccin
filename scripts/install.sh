@@ -1,6 +1,6 @@
 #!/bin/sh
 # Install the Herdr Glass Catppuccin theme into a Herdr home and switch to it.
-#   ./scripts/install.sh                      install Mocha, enable frosted blur on the herdr-powertools layout, apply
+#   ./scripts/install.sh                      in a terminal: ask what to install. Otherwise install Mocha, enable frosted blur on the herdr-powertools layout, apply
 #   ./scripts/install.sh --flavor latte       latte, frappe, macchiato or mocha (default)
 #   ./scripts/install.sh --all                install all four flavors so each shows in Settings > Look; apply --flavor
 #   ./scripts/install.sh --accent mauve       any Catppuccin accent (default lavender)
@@ -8,6 +8,7 @@
 #   ./scripts/install.sh --layout my-layout   turn blur on in another layout of yours instead
 #   ./scripts/install.sh --no-blur            leave the blur flag off
 #   ./scripts/install.sh --no-round           leave the terminal pane's corners square
+#   ./scripts/install.sh --yes                skip the questions and take the defaults
 #   ./scripts/install.sh --uninstall          remove every flavor and the layout changes this script added
 # HERDR_APP_HOME picks another Herdr home (default ~/.config/herdr-app).
 set -eu
@@ -22,8 +23,11 @@ BLUR=1
 ROUND=1
 ALL=0
 UNINSTALL=0
+NARGS=$#
+ASK=0
+[ "$NARGS" = 0 ] && [ -t 0 ] && ASK=1
 
-usage() { echo "Usage: $0 [--flavor NAME] [--all] [--accent NAME] [--glass LEVEL] [--layout NAME] [--no-blur] [--no-round] [--uninstall]" >&2; exit 2; }
+usage() { echo "Usage: $0 [--flavor NAME] [--all] [--accent NAME] [--glass LEVEL] [--layout NAME] [--no-blur] [--no-round] [--yes] [--uninstall]" >&2; exit 2; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -34,11 +38,54 @@ while [ $# -gt 0 ]; do
     --layout) LAYOUT="${2:?--layout needs a name}"; shift ;;
     --no-blur) BLUR=0 ;;
     --no-round) ROUND=0 ;;
+    --yes|-y) ASK=0 ;;
+    --ask) ASK=1 ;;
     --uninstall) UNINSTALL=1 ;;
     *) usage ;;
   esac
   shift
 done
+
+# choose VAR "Question" DEFAULT option...  -- numbered menu on stderr; answer by number or name.
+choose() {
+  _var=$1; _title=$2; _def=$3; shift 3
+  echo "$_title" >&2
+  _i=1; for _o in "$@"; do
+    _mark=""; [ "$_o" = "$_def" ] && _mark=" (default)"
+    echo "  $_i) $_o$_mark" >&2; _i=$((_i + 1))
+  done
+  printf "Choice [%s]: " "$_def" >&2
+  read -r _ans || _ans=""
+  _val=$_ans
+  if [ -z "$_ans" ]; then _val=$_def
+  else case $_ans in *[!0-9]*) ;; *) _i=1; _val=""; for _o in "$@"; do [ "$_i" = "$_ans" ] && _val=$_o; _i=$((_i + 1)); done ;; esac
+  fi
+  _ok=0; for _o in "$@"; do [ "$_o" = "$_val" ] && _ok=1; done
+  [ "$_ok" = 1 ] || { echo "Not an option: $_ans" >&2; exit 2; }
+  eval "$_var=\$_val"
+  echo >&2
+}
+
+# yesno VAR "Question" y|n  -- sets VAR to 1 or 0.
+yesno() {
+  [ "$3" = y ] && _hint="Y/n" || _hint="y/N"
+  printf "%s [%s]: " "$2" "$_hint" >&2
+  read -r _ans || _ans=""
+  [ -n "$_ans" ] || _ans=$3
+  case $_ans in y|Y|yes) eval "$1=1" ;; *) eval "$1=0" ;; esac
+  echo >&2
+}
+
+if [ "$ASK" = 1 ] && [ "$UNINSTALL" = 0 ]; then
+  echo "Herdr Glass Catppuccin" >&2; echo >&2
+  choose _scope "Install which flavors?" all all one
+  [ "$_scope" = all ] && ALL=1
+  choose FLAVOR "Which flavor should be applied now?" mocha mocha macchiato frappe latte
+  choose ACCENT "Accent color?" lavender lavender rosewater flamingo pink mauve red maroon peach yellow green teal sky sapphire blue
+  choose GLASS "How see-through should the bars be?" default clear default frosted
+  yesno BLUR "Blur the desktop behind the window?" y
+  yesno ROUND "Round the corners of the panes (and space them out)?" y
+fi
 
 command -v python3 >/dev/null 2>&1 || { echo "python3 is required (macOS: xcode-select --install)." >&2; exit 1; }
 [ -d "$HOME_DIR" ] || { echo "No Herdr home at $HOME_DIR. Open the Herdr app once first." >&2; exit 1; }
