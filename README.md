@@ -18,8 +18,8 @@ not a layout: it restyles whatever layout you already use (built for
 ```
 
 This copies `themes/herdr-glass-catppuccin.json` into `~/.config/herdr-app/themes/`, applies it, and adds
-`"window_blur": true` to the root of your `herdr-powertools` layout. The first change saves a copy as
-`herdr-powertools.json.before-glass`. The blur flag lives in the layout file because Herdr allows it only on a
+`"window_blur": true` to the root of your `herdr-powertools` layout and rounds the corners of its panes. The first change saves a copy as
+`herdr-powertools.json.before-glass`. The blur flag and the pane rounding live in the layout file because Herdr allows it only on a
 layout's root; a theme can't carry it.
 
 | Option | Effect |
@@ -29,12 +29,19 @@ layout's root; a theme can't carry it.
 | `--accent NAME` | Any Catppuccin accent, such as `mauve` or `blue` (default `lavender`) |
 | `--glass LEVEL` | `clear`, `default` or `frosted`: how see-through the bars are |
 | `--layout NAME` | Turn blur on in another of your own layouts |
-| `--no-blur` | Theme only; leave the layout file alone |
+| `--no-blur` | Leave the blur flag off |
+| `--no-round` | Leave the pane corners square |
 | `--uninstall` | Remove the theme and the blur flag |
 
 To go back by hand: `herdr-app do app.theme '{"name":"graphite"}'`.
 
 ## Notes
+
+- **Rounded panes.** Herdr turns off a layout's own corner cut while blur is on, so the installer sets a plain `radius`
+  on the terminal/editor panes and the Files/Git panel, gives each a 1px frame (faint, or your accent when focused),
+  and puts an 8px gap between them. `--no-round` skips all of it and restores the layout's original look. A few pixels
+  of a mod's own square background can still show past a curve; a thicker frame (`INSET = 3` in `scripts/install.sh`)
+  tucks them in, and `--no-blur` removes them entirely.
 
 - **Blur needs macOS, Windows or a compositor that supports it.** Screenshots from `herdr-app shot` capture only
   the app, so they won't show the blur.

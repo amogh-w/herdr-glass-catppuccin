@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.1.0
+- The installer rounds every pane (terminal, editor, Files, Git, Search) with a pane `radius`, a 1px frame, panel padding and an 8px gap between windows, since Herdr
+  disables the layout's own corner cut under blur. `--no-round` skips it; `--uninstall` restores the layout exactly.
 - Added Latte, Frappé and Macchiato next to Mocha, all generated from the official palette by `scripts/build.py`.
 - Added `--flavor`, `--all`, `--accent` and `--glass` to the installer; `--all` lists every flavor in Settings > Look.
 - Glass tints follow `text`, so they work on the light Latte flavor too; `selection` uses `overlay2` at 20%.
