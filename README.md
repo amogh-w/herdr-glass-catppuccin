@@ -17,13 +17,19 @@ not a layout: it restyles whatever layout you already use (built for
 ./scripts/install.sh
 ```
 
-This copies `themes/herdr-glass-catppuccin.json` into `~/.config/herdr-app/themes/`, applies it, and adds
+Run in a terminal with no options, it asks what you want: which flavors to install and which to apply, the accent
+(lavender by default, any of the 14 Catppuccin accents), how see-through the bars are, and whether to blur the desktop
+and round the panes. Press Enter at every question for the defaults. Give any option below, or `--yes`, to skip the
+questions; piped or scripted runs never ask.
+
+This generates the theme files with `scripts/build.py` into `~/.config/herdr-app/themes/`, applies one, and adds
 `"window_blur": true` to the root of your `herdr-powertools` layout and rounds the corners of its panes. The first change saves a copy as
 `herdr-powertools.json.before-glass`. The blur flag and the pane rounding live in the layout file because Herdr allows it only on a
 layout's root; a theme can't carry it.
 
 | Option | Effect |
 |---|---|
+| `--yes` | Skip the questions and take the defaults |
 | `--flavor NAME` | `latte`, `frappe`, `macchiato` or `mocha` (default) |
 | `--all` | Install all four flavors so each appears in Settings > Look; `--flavor` picks the one applied |
 | `--accent NAME` | Any Catppuccin accent, such as `mauve` or `blue` (default `lavender`) |
@@ -31,7 +37,18 @@ layout's root; a theme can't carry it.
 | `--layout NAME` | Turn blur on in another of your own layouts |
 | `--no-blur` | Leave the blur flag off |
 | `--no-round` | Leave the pane corners square |
-| `--uninstall` | Remove the theme and the blur flag |
+| `--uninstall` | Remove every flavor and undo the layout changes |
+
+### What you can choose
+
+| Choice | Values | Default |
+|---|---|---|
+| Flavor | `mocha`, `macchiato`, `frappe` (dark); `latte` (light) | `mocha` |
+| Accent | `rosewater`, `flamingo`, `pink`, `mauve`, `red`, `maroon`, `peach`, `yellow`, `green`, `teal`, `sky`, `sapphire`, `blue`, `lavender` | `lavender` |
+| Glass | `clear` (most see-through), `default`, `frosted` (most solid, best contrast) | `default` |
+| Blur | on / off (`--no-blur`) | on |
+| Rounded panes | on / off (`--no-round`) | on |
+| Install | all four flavors (`--all`) or only the one you pick | all four, when asked |
 
 To go back by hand: `herdr-app do app.theme '{"name":"graphite"}'`.
 

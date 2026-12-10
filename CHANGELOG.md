@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.1.0
+- The installer asks what to install when run in a terminal with no options (flavors, accent, glass level, blur, rounded
+  panes); lavender stays the default. `--yes` or any option skips the questions.
 - The installer rounds every pane (terminal, editor, Files, Git, Search) with a pane `radius`, a 1px frame, panel padding and an 8px gap between windows, since Herdr
   disables the layout's own corner cut under blur. `--no-round` skips it; `--uninstall` restores the layout exactly.
 - Added Latte, Frappé and Macchiato next to Mocha, all generated from the official palette by `scripts/build.py`.
