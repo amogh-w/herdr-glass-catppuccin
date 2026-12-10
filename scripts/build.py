@@ -42,6 +42,7 @@ ACCENTS = ["rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach", "
            "sky", "sapphire", "blue", "lavender"]
 
 # Alpha of the three translucent layers: sidebars and bars (chrome), cards (surface), popovers.
+BACKGROUND_ALPHA = "f2"
 GLASS = {
     "clear": ("66", "e0", "d6"),
     "default": ("80", "f2", "eb"),
@@ -73,7 +74,9 @@ def build(flavor, accent="lavender", glass="default"):
         "cursor": c("rosewater"),
         "ansi": [c(n) for n in ansi],
         "colors": {
-            "background": c("base", "00"),
+            # Not transparent: mods draw label text in this color on solid fills (the Git panel's current-branch
+            # pill), so alpha 00 made that text invisible. The blur still shows through the bars (`chrome`).
+            "background": c("base", BACKGROUND_ALPHA),
             "canvas": c("base", "00"),
             "chrome": c("mantle", chrome_a),
             "surface": c("base", surface_a),
