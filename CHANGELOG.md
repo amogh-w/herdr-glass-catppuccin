@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+- Fixed invisible labels: `colors.background` was fully transparent, but mods draw text in it on solid fills (the Git
+  panel's current-branch pill showed as an empty blue block). It is now 95% opaque, and `validate.py` rejects anything below that.
+
 ## 1.1.0
 - The installer asks what to install when run in a terminal with no options (flavors, accent, glass level, blur, rounded
   panes); lavender stays the default. `--yes` or any option skips the questions.
