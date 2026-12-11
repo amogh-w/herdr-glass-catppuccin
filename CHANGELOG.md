@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+- `colors.background` is 40% opaque (`66`) and the default glass is clearer (chrome `4d`, surface `99`, popover `bf`), so the panes are glassy again. The 1.1.1 value (95%) hid the blur.
+  The one mod that drew text in `background` (the Git panel's current-branch pill, `mods/git-panel/main.js`) now uses
+  `solid_foreground`, which stays opaque: change `text_color(t.background)` to `text_color(t.solid_foreground)`.
+  `validate.py` now rejects `background` below 25% opaque.
+
 ## 1.1.1
 - Fixed invisible labels: `colors.background` was fully transparent, but mods draw text in it on solid fills (the Git
   panel's current-branch pill showed as an empty blue block). It is now 95% opaque, and `validate.py` rejects anything below that.

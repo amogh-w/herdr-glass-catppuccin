@@ -61,9 +61,10 @@ def main():
             if v[:7] not in pal.values():
                 err(f"{k} {v} is not in the Catppuccin {flavor} palette")
 
-        # Mods use `background` as the text color on solid fills, so it must stay (nearly) opaque.
-        if int(colors["background"][7:] or "ff", 16) < 0xE0:
-            err(f"{path.name}: colors.background is too transparent for text drawn in it (alpha < e0)")
+        # The Git panel's branch pill draws text in `background` unless patched to `solid_foreground` (see README),
+        # so below 25% opaque that text is unreadable. Above it, the glass still shows through.
+        if int(colors["background"][7:] or "ff", 16) < 0x40:
+            err(f"{path.name}: colors.background is too transparent for text drawn in it (alpha < 40)")
 
         # Worst case for text on glass: the translucent bar over pure white and pure black backdrops.
         # These are extremes only reported as notes; the blur softens a real wallpaper.

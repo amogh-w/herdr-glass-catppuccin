@@ -64,6 +64,9 @@ To go back by hand: `herdr-app do app.theme '{"name":"graphite"}'`.
   the app, so they won't show the blur.
 - **Shipped layouts are read-only,** so it only works on a layout you own. Re-running Power Tools'
   `sync-mods.py` overwrites the layout and drops the blur flag; run `./scripts/install.sh` again.
+- **Git panel branch pill.** The Power Tools Git panel draws the current branch's label in the theme's
+  `background`, which is see-through here. In `mods/git-panel/main.js`, change `text_color(t.background)` to
+  `text_color(t.solid_foreground)` (the `p.current` line), or the label is invisible. Re-apply it after a Power Tools update.
 - **Legibility.** At the default glass level, text over a pure white wallpaper falls below WCAG contrast on dark
   flavors; the blur softens real wallpapers, and `--glass frosted` passes on Mocha and Macchiato. `scripts/validate.py`
   prints the numbers.

@@ -22,11 +22,11 @@
     "#a5adcb"
   ],
   "colors": {
-    "background": "#24273af2",
+    "background": "#24273a66",
     "canvas": "#24273a00",
-    "chrome": "#1e203080",
-    "surface": "#24273af2",
-    "popover": "#1e2030eb",
+    "chrome": "#1e20304d",
+    "surface": "#24273a99",
+    "popover": "#1e2030bf",
     "raised": "#cad3f51c",
     "hover": "#cad3f51a",
     "selected": "#b7bdf833",
